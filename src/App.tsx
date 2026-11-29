@@ -6,6 +6,7 @@ import OpenTitle from './components/OpenTitle';
 import PartPanel from './components/PartPanel';
 import ProgressRail from './components/ProgressRail';
 import ScrollHint from './components/ScrollHint';
+import SummaryPlate from './components/SummaryPlate';
 import { useScrollTimeline } from './hooks/useScrollTimeline';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 
@@ -28,6 +29,7 @@ export default function App() {
           <LeaderLine />
           <PartPanel />
           <Interlude />
+          <SummaryPlate />
           <ProgressRail />
         </main>
       </div>

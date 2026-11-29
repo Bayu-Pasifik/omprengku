@@ -51,7 +51,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Animasi `*_lift` untuk tiap bagian dan `steam_loop`/`tray_idle` ambient
 - [x] Variasi props per bagian (sayur: banyak daun/sayur; buah: keranjang dan potongan buah; susu: botol/gelas)
 - [x] Elemen melayang ambient (daun, butir nasi, sparkle) dengan batas jumlah di mobile
-- [ ] Ringkasan: semua bagian turun dan tersusun, panel ringkasan
+- [x] Ringkasan: semua bagian turun dan tersusun, panel ringkasan
 - [ ] Penutup: tutup menutup halus + CTA
 - [ ] Export `ompreng.glb`, cek di bawah 4 MB
 
