@@ -12,7 +12,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Buat `tray_body` (ompreng 5 kompartemen) dan `tray_lid` — smooth + bevel
 - [x] Buat satu makanan dulu (`food_rice`) dan uji tampilan
 - [x] Buat animasi `lid_open` (NLA track) dan `rice_lift`
-- [ ] Cek: halus, di bawah 40k segitiga, export GLB + Draco + animasi
+- [x] Cek: halus, di bawah 40k segitiga, export GLB + Draco + animasi
 - [ ] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
 
 ## Fase 1b — Scene dapur terang dan padat
@@ -87,3 +87,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 <!-- Claude Code: tulis ringkasan singkat tiap task selesai di sini -->
 - Fase 0 (2026-11-29): menu contoh dan teks placeholder di `src/data/ompreng.json` (semua `verified: false`). Susu berada di luar 5 skat ompreng.
 - Blender MCP diuji (Blender 5.3.0): export GLB + Draco + animasi `NLA_TRACKS` berhasil. Catatan Fase 1: ubah scene dari 24 fps ke 30 fps.
+- Fase 1: tray, tutup, nasi, `lid_open`, `rice_lift` jadi. 9.832 segitiga, GLB 53 KB dengan Draco, dicek visual di Blender.
