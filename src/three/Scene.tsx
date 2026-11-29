@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
 import { content } from '../data/content';
+import { useIsMobile } from '../hooks/useIsMobile';
 import AnchorTracker from './AnchorTracker';
 import CameraRig from './CameraRig';
 import Floaters from './Floaters';
@@ -10,12 +11,19 @@ import OmprengModel from './OmprengModel';
 import Steam from './Steam';
 
 const START = content.shots.ready;
+const DESKTOP = { dpr: 2, steam: 36, ambient: 12, themed: 22 };
+const MOBILE = { dpr: 1.5, steam: 18, ambient: 5, themed: 10 };
 
 export default function Scene() {
+  const mobile = useIsMobile();
+  const profile = mobile ? MOBILE : DESKTOP;
+
   return (
     <Canvas
-      shadows="percentage"
-      dpr={[1, 2]}
+      // Shadow support is fixed when the renderer is created, so a profile change remounts it.
+      key={mobile ? 'mobile' : 'desktop'}
+      shadows={mobile ? false : 'percentage'}
+      dpr={[1, profile.dpr]}
       camera={{ fov: 40, position: START.position }}
       gl={{ antialias: true, alpha: true }}
       onCreated={({ gl, camera }) => {
@@ -25,15 +33,15 @@ export default function Scene() {
       aria-label={content.ui.sceneLabel}
       role="img"
     >
-      <Lights shadows />
+      <Lights shadows={!mobile} />
       <Suspense fallback={null}>
         <OmprengModel />
         <LidAnchor />
       </Suspense>
       <CameraRig />
       <AnchorTracker />
-      <Steam count={36} />
-      <Floaters ambient={12} themed={22} />
+      <Steam count={profile.steam} />
+      <Floaters ambient={profile.ambient} themed={profile.themed} />
     </Canvas>
   );
 }
