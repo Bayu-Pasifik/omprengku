@@ -15,7 +15,7 @@ def table():
             lib.material("wood_pale", "F6D4A8", 0.7)]
 
     def boards(bm):
-        for i in range(8):
+        for i in range(-2, 8):
             y = -3.8 + i * 1.2
             lib.box(bm, i % 3, (0, y, TABLE_Z - 0.17), (21, 1.17, 0.3), bevel=0.04, segments=1)
 

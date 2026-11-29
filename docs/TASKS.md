@@ -96,3 +96,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 5 selesai: ringkasan, tutup menutup + CTA, variasi props dan elemen melayang. GLB 260 KB, 34.324 segitiga. Kontak masih placeholder sehingga tombol WhatsApp nonaktif.
 - Screenshot desktop 1280x720 di scroll 0, 0.25, 0.5, 0.75, 0.87, 1: terang, tidak ada area gelap atau kosong besar, objek utama terbaca, panel sinkron dengan bagian. Tanpa error console.
 - Cek ukuran (Fase 1b): 34.324 segitiga dan GLB 260 KB lolos batas. Belum dicentang karena uji di HP asli belum dilakukan.
+- Fase 6: profil mobile (dpr 1.5, tanpa bayangan, partikel dikurangi), fallback 2D tanpa WebGL, reduced motion. Diuji dengan emulasi 390x844 di Chromium desktop, bukan di HP asli.
