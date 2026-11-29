@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import { CanvasTexture, type Group, type Sprite, SpriteMaterial } from 'three';
 import { motion } from '../state/store';
+import { closingAmount } from '../state/timeline';
 
 /** Hot compartments (rice, chicken, vegetables) in scene coordinates. */
 const SOURCES: [number, number][] = [
@@ -44,7 +45,7 @@ export default function Steam({ count }: { count: number }) {
   useFrame(({ clock }) => {
     // The burst peaks halfway through the opening and settles into a light ambient steam.
     const burst = Math.sin(Math.PI * motion.open);
-    const strength = motion.open * 0.35 + burst * 0.5;
+    const strength = (motion.open * 0.28 + burst * 0.5) * (1 - closingAmount());
     group.current?.children.forEach((child, index) => {
       const sprite = child as Sprite;
       const life = (clock.elapsedTime * 0.28 + index / count) % 1;

@@ -53,7 +53,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Elemen melayang ambient (daun, butir nasi, sparkle) dengan batas jumlah di mobile
 - [x] Ringkasan: semua bagian turun dan tersusun, panel ringkasan
 - [x] Penutup: tutup menutup halus + CTA
-- [ ] Export `ompreng.glb`, cek di bawah 4 MB
+- [x] Export `ompreng.glb`, cek di bawah 4 MB
 
 ## Fase 6 — Mobile dan performa (M3)
 - [ ] `useIsMobile` + fallback: pixel ratio 1.5, bayangan mati, uap dikurangi
@@ -93,3 +93,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 3: loader (progress asli, min 1,2 detik), match cut, state machine, kunci scroll + tombol "Buka", `lid_open` + semburan uap. Diuji di browser: loader, ready, buka lewat scroll.
 - Fase 4: pin + timeline scrub 0.6 + Lenis, kamera fokus per bagian, panel + garis penunjuk + badge "Contoh", animasi *_lift terhubung ke scroll, rail, fakta singkat dan angka naik. Dicek di browser, tanpa error console.
 - Fase 5: enam makanan jadi, `*_lift` + `tray_idle` di Blender. `steam_loop` tidak dibuat di Blender: uap dibuat di kode (`Steam.tsx`) sesuai aturan.
+- Fase 5 selesai: ringkasan, tutup menutup + CTA, variasi props dan elemen melayang. GLB 260 KB, 34.324 segitiga. Kontak masih placeholder sehingga tombol WhatsApp nonaktif.
