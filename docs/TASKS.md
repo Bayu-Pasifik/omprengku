@@ -48,7 +48,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 5 — Model lengkap (M2)
 - [x] Buat semua makanan: nasi, lauk hewani, lauk nabati, sayur, buah, susu
-- [ ] Animasi `*_lift` untuk tiap bagian dan `steam_loop`/`tray_idle` ambient
+- [x] Animasi `*_lift` untuk tiap bagian dan `steam_loop`/`tray_idle` ambient
 - [ ] Variasi props per bagian (sayur: banyak daun/sayur; buah: keranjang dan potongan buah; susu: botol/gelas)
 - [ ] Elemen melayang ambient (daun, butir nasi, sparkle) dengan batas jumlah di mobile
 - [ ] Ringkasan: semua bagian turun dan tersusun, panel ringkasan
@@ -92,3 +92,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 2: Vite + React + TS, token warna, konten bertipe, GLB tampil lewat Draco lokal (`public/draco`). Build tanpa warning.
 - Fase 3: loader (progress asli, min 1,2 detik), match cut, state machine, kunci scroll + tombol "Buka", `lid_open` + semburan uap. Diuji di browser: loader, ready, buka lewat scroll.
 - Fase 4: pin + timeline scrub 0.6 + Lenis, kamera fokus per bagian, panel + garis penunjuk + badge "Contoh", animasi *_lift terhubung ke scroll, rail, fakta singkat dan angka naik. Dicek di browser, tanpa error console.
+- Fase 5: enam makanan jadi, `*_lift` + `tray_idle` di Blender. `steam_loop` tidak dibuat di Blender: uap dibuat di kode (`Steam.tsx`) sesuai aturan.

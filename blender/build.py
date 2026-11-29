@@ -12,12 +12,14 @@ import bpy
 if "ROOT" not in globals():
     ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "blender"))
-MODULES = ["lib", "shapes", "produce", "tray", "rice", "animate",
+MODULES = ["lib", "shapes", "produce", "tray", "rice", "food_hot", "food_cold", "animate",
            "props_room", "props_back", "props_mid", "props_front"]
 for name in MODULES:
     importlib.reload(importlib.import_module(name))
 
 import animate
+import food_cold
+import food_hot
 import lib
 import props_back
 import props_front
@@ -43,10 +45,18 @@ def build():
     steel = lib.material("steel", "C9D1D8", 0.35, 0.85)
     body = tray.build_tray(steel)
     lid = tray.build_lid(steel)
-    food_rice = rice.build_rice()
-    root = animate.root_for([body, lid, food_rice])
+    in_tray = [
+        (rice.build_rice(), "rice_lift"),
+        (food_hot.chicken(), "protein_lift"),
+        (food_hot.tempeh(), "plant_protein_lift"),
+        (food_hot.greens(), "veg_lift"),
+        (food_cold.orange(), "fruit_lift"),
+    ]
+    root = animate.root_for([body, lid] + [food for food, _ in in_tray])
     animate.lid_open(lid)
-    animate.food_lift(food_rice, "rice_lift")
+    # The milk stands on the table, so it stays outside the swaying tray group.
+    for food, name in in_tray + [(food_cold.milk(), "milk_lift")]:
+        animate.food_lift(food, name)
     animate.tray_idle(root)
     props_room.build_room()
     props_back.build_back()
