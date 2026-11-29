@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef } from 'react';
-import Loader from './components/Loader';
+import Interlude from './components/Interlude';
 import LeaderLine from './components/LeaderLine';
+import Loader from './components/Loader';
 import OpenTitle from './components/OpenTitle';
 import PartPanel from './components/PartPanel';
 import ProgressRail from './components/ProgressRail';
@@ -26,6 +27,7 @@ export default function App() {
           <OpenTitle />
           <LeaderLine />
           <PartPanel />
+          <Interlude />
           <ProgressRail />
         </main>
       </div>

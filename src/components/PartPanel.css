@@ -37,7 +37,10 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -34px 40% 55% -34px;
+  top: -34px;
+  right: -22px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 45%, var(--bg));
 }

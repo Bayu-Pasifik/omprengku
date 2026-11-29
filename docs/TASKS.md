@@ -44,7 +44,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] `PartPanel` + `LeaderLine` (stroke-dashoffset) + badge "Contoh"
 - [x] Hubungkan animasi `*_lift` ke rentang scroll tiap bagian (maju dan mundur)
 - [x] Progress rail berwarna + lompat ke bagian
-- [ ] Jeda ringan antar bagian (angka naik / fakta singkat)
+- [x] Jeda ringan antar bagian (angka naik / fakta singkat)
 
 ## Fase 5 — Model lengkap (M2)
 - [ ] Buat semua makanan: nasi, lauk hewani, lauk nabati, sayur, buah, susu
@@ -91,3 +91,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 1b (modeling): meja, alas kotak-kotak, dinding keramik, props 3 lapisan. 27.216 segitiga, GLB 198 KB. Pencahayaan dan screenshot dikerjakan setelah web jalan (Fase 2).
 - Fase 2: Vite + React + TS, token warna, konten bertipe, GLB tampil lewat Draco lokal (`public/draco`). Build tanpa warning.
 - Fase 3: loader (progress asli, min 1,2 detik), match cut, state machine, kunci scroll + tombol "Buka", `lid_open` + semburan uap. Diuji di browser: loader, ready, buka lewat scroll.
+- Fase 4: pin + timeline scrub 0.6 + Lenis, kamera fokus per bagian, panel + garis penunjuk + badge "Contoh", animasi *_lift terhubung ke scroll, rail, fakta singkat dan angka naik. Dicek di browser, tanpa error console.
