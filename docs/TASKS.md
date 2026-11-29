@@ -70,7 +70,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Pastikan foto/logo milik sendiri atau berlisensi
 
 ## Fase 7 — Deploy (M4)
-- [ ] `vite.config.ts` dengan `base: './'`
+- [x] `vite.config.ts` dengan `base: './'`
 - [ ] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
 - [ ] `npm run build`, upload isi `dist/` ke shared hosting
 - [ ] Uji di domain asli (desktop + HP)
