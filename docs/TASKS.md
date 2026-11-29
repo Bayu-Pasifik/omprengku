@@ -71,7 +71,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 7 — Deploy (M4)
 - [x] `vite.config.ts` dengan `base: './'`
-- [ ] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
+- [x] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
 - [ ] `npm run build`, upload isi `dist/` ke shared hosting
 - [ ] Uji di domain asli (desktop + HP)
 - [ ] README singkat: cara ganti menu, teks, dan model
