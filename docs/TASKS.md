@@ -40,7 +40,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 
 ## Fase 4 — Bedah bagian
 - [x] Satu pin utama + master timeline GSAP (scrub) + Lenis
-- [ ] `CameraRig`: fokus per bagian dari `ompreng.json`
+- [x] `CameraRig`: fokus per bagian dari `ompreng.json`
 - [ ] `PartPanel` + `LeaderLine` (stroke-dashoffset) + badge "Contoh"
 - [ ] Hubungkan animasi `*_lift` ke rentang scroll tiap bagian (maju dan mundur)
 - [ ] Progress rail berwarna + lompat ke bagian
