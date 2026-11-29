@@ -12,7 +12,7 @@ export default function ScrollHint() {
 
   return (
     <div className="hint">
-      <h1 className="hint__title">{content.site.title}</h1>
+      <p className="hint__title" aria-hidden="true">{content.site.title}</p>
       <p className="hint__tagline">{content.site.tagline}</p>
       <div className="hint__bottom">
         <p className="hint__text">{content.ui.scrollHint}</p>

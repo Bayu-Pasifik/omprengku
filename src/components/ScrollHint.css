@@ -12,6 +12,9 @@
 }
 
 .hint__title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1.1;
   padding: 4px 28px 10px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg) 90%, transparent);

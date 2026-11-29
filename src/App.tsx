@@ -1,41 +1,23 @@
-import { lazy, Suspense, useRef } from 'react';
-import CTA from './components/CTA';
-import Interlude from './components/Interlude';
-import LeaderLine from './components/LeaderLine';
-import Loader from './components/Loader';
-import OpenTitle from './components/OpenTitle';
-import PartPanel from './components/PartPanel';
-import ProgressRail from './components/ProgressRail';
-import ScrollHint from './components/ScrollHint';
-import SummaryPlate from './components/SummaryPlate';
-import { useScrollTimeline } from './hooks/useScrollTimeline';
-import { useSmoothScroll } from './hooks/useSmoothScroll';
+import { lazy, Suspense } from 'react';
+import ErrorBoundary from './components/ErrorBoundary';
+import Fallback2D from './components/Fallback2D';
+import Splash from './components/Splash';
+import { supportsWebGL2 } from './support';
 
-const Scene = lazy(() => import('./three/Scene'));
+// Loaded on demand so devices on the 2D version never download three.
+const Journey = lazy(() => import('./Journey'));
+
+const canRender3D = supportsWebGL2();
 
 export default function App() {
-  const stage = useRef<HTMLElement>(null);
-  useSmoothScroll();
-  useScrollTimeline(stage);
+  const fallback = <Fallback2D />;
+  if (!canRender3D) return fallback;
 
   return (
-    <>
-      <div className="journey">
-        <main ref={stage} className="stage">
-          <Suspense fallback={null}>
-            <Scene />
-          </Suspense>
-          <ScrollHint />
-          <OpenTitle />
-          <LeaderLine />
-          <PartPanel />
-          <Interlude />
-          <SummaryPlate />
-          <CTA />
-          <ProgressRail />
-        </main>
-      </div>
-      <Loader />
-    </>
+    <ErrorBoundary fallback={fallback}>
+      <Suspense fallback={<Splash />}>
+        <Journey />
+      </Suspense>
+    </ErrorBoundary>
   );
 }
