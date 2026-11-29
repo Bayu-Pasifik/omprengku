@@ -25,7 +25,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [ ] Cek ukuran: di bawah 70k segitiga, GLB di bawah 4 MB, uji cepat di HP
 
 ## Fase 2 — Setup proyek
-- [ ] Inisialisasi Vite + React + TypeScript
+- [x] Inisialisasi Vite + React + TypeScript
 - [ ] Pasang three, @react-three/fiber, drei, gsap, lenis
 - [ ] Buat `tokens.css` dari `STYLE.md`
 - [ ] Buat `ompreng.json` + tipe TypeScript sesuai PRD
