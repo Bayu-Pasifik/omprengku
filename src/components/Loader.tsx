@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { content } from '../data/content';
 import { isModelReady, setPhase, useStore } from '../state/store';
 import LoaderLid from './LoaderLid';
+import { matchCut } from './matchCut';
 import './Loader.css';
 
 const MIN_VISIBLE_MS = 1200;
@@ -15,6 +16,7 @@ export default function Loader() {
   const [timeUp, setTimeUp] = useState(false);
   const [gone, setGone] = useState(false);
   const peak = useRef(0);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setTimeUp(true), MIN_VISIBLE_MS);
@@ -33,15 +35,18 @@ export default function Loader() {
   const percent = Math.round(peak.current);
 
   useEffect(() => {
-    if (!done) return;
-    setPhase('ready');
-    setGone(true);
+    if (!done || !root.current) return;
+    const timeline = matchCut(root.current, () => {
+      setPhase('ready');
+      setGone(true);
+    });
+    return () => void timeline.kill();
   }, [done]);
 
   if (gone) return null;
 
   return (
-    <div className="loader" role="status" aria-live="polite">
+    <div ref={root} className="loader" role="status" aria-live="polite">
       <LoaderLid percent={percent} />
       <p className="loader__text">{content.ui.loading}</p>
       <p className="loader__percent">{percent}%</p>

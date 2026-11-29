@@ -1,10 +1,11 @@
 import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
 import { content } from '../data/content';
+import LidAnchor from './LidAnchor';
 import Lights from './Lights';
 import OmprengModel from './OmprengModel';
 
-const START = content.shots.open;
+const START = content.shots.ready;
 
 export default function Scene() {
   return (
@@ -23,6 +24,7 @@ export default function Scene() {
       <Lights shadows />
       <Suspense fallback={null}>
         <OmprengModel />
+        <LidAnchor />
       </Suspense>
     </Canvas>
   );
