@@ -9,7 +9,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Inisialisasi repo, salin `CLAUDE.md` dan folder `docs/`
 
 ## Fase 1 — Prototype modeling dan animasi (M1)
-- [ ] Buat `tray_body` (ompreng 5 kompartemen) dan `tray_lid` — smooth + bevel
+- [x] Buat `tray_body` (ompreng 5 kompartemen) dan `tray_lid` — smooth + bevel
 - [ ] Buat satu makanan dulu (`food_rice`) dan uji tampilan
 - [ ] Buat animasi `lid_open` (NLA track) dan `rice_lift`
 - [ ] Cek: halus, di bawah 40k segitiga, export GLB + Draco + animasi
