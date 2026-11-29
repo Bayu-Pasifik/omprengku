@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { content } from '../data/content';
 import AnchorTracker from './AnchorTracker';
 import CameraRig from './CameraRig';
+import Floaters from './Floaters';
 import LidAnchor from './LidAnchor';
 import Lights from './Lights';
 import OmprengModel from './OmprengModel';
@@ -32,6 +33,7 @@ export default function Scene() {
       <CameraRig />
       <AnchorTracker />
       <Steam count={36} />
+      <Floaters ambient={12} themed={22} />
     </Canvas>
   );
 }
