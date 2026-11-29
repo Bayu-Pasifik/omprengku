@@ -2,7 +2,42 @@
   "site": {
     "title": "OmprengKu",
     "tagline": "Buka lalu bedah isi ompreng hari ini",
-    "contact": "62812xxxxxxx"
+    "contact": "62812xxxxxxx",
+    "contactMessage": "Halo, saya ingin tanya tentang program OmprengKu.",
+    "programUrl": ""
+  },
+  "ui": {
+    "loading": "Menyiapkan hidangan...",
+    "scrollHint": "Scroll untuk membuka",
+    "openButton": "Buka",
+    "openTitle": "Isi ompreng hari ini",
+    "openLead": "Gulir pelan-pelan untuk membedah tiap bagian.",
+    "exampleBadge": "Contoh",
+    "exampleNote": "Angka ini contoh dan belum diverifikasi ahli gizi.",
+    "railLabel": "Lompat ke bagian",
+    "summaryLabel": "Ringkasan",
+    "disclaimer": "Halaman ini bukan pengganti saran ahli gizi atau tenaga kesehatan.",
+    "ctaTitle": "Bagikan ke orang tua dan teman",
+    "ctaText": "Satu ompreng, enam bagian. Ajak yang lain ikut membedahnya.",
+    "share": "Bagikan",
+    "shared": "Tautan tersalin",
+    "askProgram": "Tanya program kami",
+    "programLink": "Info program",
+    "contactPending": "Kontak belum diisi",
+    "replay": "Ulangi dari atas",
+    "fallbackNote": "Perangkat ini menampilkan versi ringan tanpa 3D.",
+    "sceneLabel": "Ilustrasi 3D ompreng makanan di meja dapur"
+  },
+  "timeline": {
+    "screens": 11,
+    "summary": [0.82, 0.92],
+    "closing": [0.92, 1]
+  },
+  "shots": {
+    "ready": { "position": [0, 5.4, 9.4], "target": [0, 0.5, -0.2] },
+    "open": { "position": [0, 8.2, 8], "target": [0, 0.7, -0.5] },
+    "summary": { "position": [1.9, 8.4, 5.6], "target": [1.9, 0.3, -0.1] },
+    "closing": { "position": [1.8, 6, 8.8], "target": [1.8, 0.5, -0.2] }
   },
   "parts": [
     {
@@ -14,6 +49,9 @@
       "role": "Sumber energi",
       "text": "Karbohidrat memberi tenaga untuk beraktivitas dan belajar.",
       "facts": [{ "label": "Contoh porsi", "value": "150 g" }],
+      "interlude": "Beras berasal dari padi yang dikupas kulitnya.",
+      "color": "sun",
+      "camera": { "focus": [-0.82, 0.55, 0.64], "distance": 5.2, "side": "left" },
       "verified": false
     },
     {
@@ -25,6 +63,9 @@
       "role": "Protein hewani",
       "text": "Protein membantu tubuh tumbuh dan memperbaiki jaringan.",
       "facts": [{ "label": "Contoh porsi", "value": "60 g" }],
+      "interlude": "Pastikan ayam matang sampai ke bagian dalam.",
+      "color": "tomato",
+      "camera": { "focus": [-1.37, 0.65, -0.72], "distance": 4.8, "side": "right" },
       "verified": false
     },
     {
@@ -36,6 +77,9 @@
       "role": "Protein nabati",
       "text": "Tempe dari kedelai menambah protein dan serat.",
       "facts": [{ "label": "Contoh porsi", "value": "50 g" }],
+      "interlude": "Tempe dibuat dari kedelai yang difermentasi.",
+      "color": "tomato",
+      "camera": { "focus": [0, 0.65, -0.72], "distance": 4.8, "side": "left" },
       "verified": false
     },
     {
@@ -47,6 +91,9 @@
       "role": "Vitamin dan serat",
       "text": "Bayam dan wortel membawa vitamin, mineral, dan serat.",
       "facts": [{ "label": "Contoh porsi", "value": "75 g" }],
+      "interlude": "Warna oranye wortel berasal dari beta-karoten.",
+      "color": "leaf",
+      "camera": { "focus": [1.24, 0.55, 0.64], "distance": 5, "side": "right" },
       "verified": false
     },
     {
@@ -58,6 +105,9 @@
       "role": "Pelengkap vitamin",
       "text": "Buah segar menambah vitamin dan rasa segar di akhir makan.",
       "facts": [{ "label": "Contoh porsi", "value": "1 buah" }],
+      "interlude": "Daging jeruk tersusun dari beberapa juring.",
+      "color": "berry",
+      "camera": { "focus": [1.37, 0.7, -0.72], "distance": 4.8, "side": "left" },
       "verified": false
     },
     {
@@ -69,6 +119,9 @@
       "role": "Pelengkap kalsium",
       "text": "Susu menambah kalsium dan protein pada menu.",
       "facts": [{ "label": "Contoh porsi", "value": "125 ml" }],
+      "interlude": "Kocok dulu kotak susu sebelum dibuka.",
+      "color": "steel",
+      "camera": { "focus": [2.95, 1, -0.2], "distance": 5.6, "side": "right" },
       "verified": false
     }
   ],
@@ -79,6 +132,7 @@
       "Ayam dan tempe untuk protein.",
       "Sayur dan buah untuk vitamin dan serat.",
       "Susu sebagai pelengkap."
-    ]
+    ],
+    "verified": false
   }
 }
