@@ -1,0 +1,89 @@
+# TASKS — OmprengKu
+
+Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
+
+## Fase 0 — Persiapan
+- [x] Tentukan menu contoh (nasi, lauk hewani, lauk nabati, sayur, buah, susu)
+- [x] Tulis teks placeholder tiap bagian + tandai `verified: false`
+- [x] Siapkan Blender + Blender MCP, uji dengan objek sederhana
+- [x] Inisialisasi repo, salin `CLAUDE.md` dan folder `docs/`
+
+## Fase 1 — Prototype modeling dan animasi (M1)
+- [ ] Buat `tray_body` (ompreng 5 kompartemen) dan `tray_lid` — smooth + bevel
+- [ ] Buat satu makanan dulu (`food_rice`) dan uji tampilan
+- [ ] Buat animasi `lid_open` (NLA track) dan `rice_lift`
+- [ ] Cek: halus, di bawah 40k segitiga, export GLB + Draco + animasi
+- [ ] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
+
+## Fase 1b — Scene dapur terang dan padat
+- [ ] Buat meja kayu terang + alas berpola dan dinding dapur keramik terang
+- [ ] Buat props belakang: jendela, rak toples, tanaman pot, lampu gantung (`prop_bg_*`)
+- [ ] Buat props tengah: talenan, keranjang sayur/buah, botol, gelas, sendok-garpu, serbet (`prop_mid_*`)
+- [ ] Buat props depan: daun, bumbu, sendok kecil (`prop_fg_*`)
+- [ ] Pasang pencahayaan terang sesuai `STYLE.md` 7 dan tone mapping ACES
+- [ ] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang, tidak ada ruang kosong besar
+- [ ] Cek ukuran: di bawah 70k segitiga, GLB di bawah 4 MB, uji cepat di HP
+
+## Fase 2 — Setup proyek
+- [ ] Inisialisasi Vite + React + TypeScript
+- [ ] Pasang three, @react-three/fiber, drei, gsap, lenis
+- [ ] Buat `tokens.css` dari `STYLE.md`
+- [ ] Buat `ompreng.json` + tipe TypeScript sesuai PRD
+- [ ] Konfigurasi Draco loader, tampilkan `ompreng.glb`
+
+## Fase 3 — Loader dan "Scroll to open"
+- [ ] Loader custom memakai `useProgress` (ring progress, uap, min 1,2 detik)
+- [ ] Transisi loader ke scene (match cut tutup)
+- [ ] State machine: loading -> ready -> opening -> exploring -> summary
+- [ ] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
+- [ ] Mainkan `lid_open` + semburan uap, lalu buka kunci scroll
+
+## Fase 4 — Bedah bagian
+- [ ] Satu pin utama + master timeline GSAP (scrub) + Lenis
+- [ ] `CameraRig`: fokus per bagian dari `ompreng.json`
+- [ ] `PartPanel` + `LeaderLine` (stroke-dashoffset) + badge "Contoh"
+- [ ] Hubungkan animasi `*_lift` ke rentang scroll tiap bagian (maju dan mundur)
+- [ ] Progress rail berwarna + lompat ke bagian
+- [ ] Jeda ringan antar bagian (angka naik / fakta singkat)
+
+## Fase 5 — Model lengkap (M2)
+- [ ] Buat semua makanan: nasi, lauk hewani, lauk nabati, sayur, buah, susu
+- [ ] Animasi `*_lift` untuk tiap bagian dan `steam_loop`/`tray_idle` ambient
+- [ ] Variasi props per bagian (sayur: banyak daun/sayur; buah: keranjang dan potongan buah; susu: botol/gelas)
+- [ ] Elemen melayang ambient (daun, butir nasi, sparkle) dengan batas jumlah di mobile
+- [ ] Ringkasan: semua bagian turun dan tersusun, panel ringkasan
+- [ ] Penutup: tutup menutup halus + CTA
+- [ ] Export `ompreng.glb`, cek di bawah 4 MB
+
+## Fase 6 — Mobile dan performa (M3)
+- [ ] `useIsMobile` + fallback: pixel ratio 1.5, bayangan mati, uap dikurangi
+- [ ] Uji scroll lock dan pin di Android dan iOS Safari
+- [ ] Fallback tanpa WebGL (versi 2D berurutan)
+- [ ] Hormati `prefers-reduced-motion`
+- [ ] Lighthouse mobile: Performance minimal 70, Accessibility minimal 90
+- [ ] Review kecerahan dan kepadatan di HP (kecerahan layar rendah): objek utama tetap jelas, tidak ada layar kosong
+
+## Fase 6b — Konten
+- [ ] Verifikasi isi dan nilai gizi dengan ahli gizi / data resmi, set `verified: true`
+- [ ] Lengkapi kontak dan tautan program
+- [ ] Meta SEO, Open Graph, favicon
+- [ ] Pastikan foto/logo milik sendiri atau berlisensi
+
+## Fase 7 — Deploy (M4)
+- [ ] `vite.config.ts` dengan `base: './'`
+- [ ] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
+- [ ] `npm run build`, upload isi `dist/` ke shared hosting
+- [ ] Uji di domain asli (desktop + HP)
+- [ ] README singkat: cara ganti menu, teks, dan model
+
+## Backlog (opsional)
+- [ ] Pilihan menu harian (beberapa set model makanan)
+- [ ] Counter porsi bergaya realtime dengan label "Data contoh"
+- [ ] Kuis singkat setelah ringkasan
+- [ ] Suara ambient dapur (default mati)
+- [ ] Poster ringkasan yang bisa diunduh
+
+## Catatan kerja
+<!-- Claude Code: tulis ringkasan singkat tiap task selesai di sini -->
+- Fase 0 (2026-11-29): menu contoh dan teks placeholder di `src/data/ompreng.json` (semua `verified: false`). Susu berada di luar 5 skat ompreng.
+- Blender MCP diuji (Blender 5.3.0): export GLB + Draco + animasi `NLA_TRACKS` berhasil. Catatan Fase 1: ubah scene dari 24 fps ke 30 fps.

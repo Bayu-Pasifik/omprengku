@@ -1,0 +1,84 @@
+{
+  "site": {
+    "title": "OmprengKu",
+    "tagline": "Buka lalu bedah isi ompreng hari ini",
+    "contact": "62812xxxxxxx"
+  },
+  "parts": [
+    {
+      "id": "rice",
+      "node": "food_rice",
+      "clip": "rice_lift",
+      "range": [0.22, 0.32],
+      "title": "Nasi",
+      "role": "Sumber energi",
+      "text": "Karbohidrat memberi tenaga untuk beraktivitas dan belajar.",
+      "facts": [{ "label": "Contoh porsi", "value": "150 g" }],
+      "verified": false
+    },
+    {
+      "id": "protein",
+      "node": "food_protein",
+      "clip": "protein_lift",
+      "range": [0.32, 0.42],
+      "title": "Ayam Panggang",
+      "role": "Protein hewani",
+      "text": "Protein membantu tubuh tumbuh dan memperbaiki jaringan.",
+      "facts": [{ "label": "Contoh porsi", "value": "60 g" }],
+      "verified": false
+    },
+    {
+      "id": "plant-protein",
+      "node": "food_plant_protein",
+      "clip": "plant_protein_lift",
+      "range": [0.42, 0.52],
+      "title": "Tempe",
+      "role": "Protein nabati",
+      "text": "Tempe dari kedelai menambah protein dan serat.",
+      "facts": [{ "label": "Contoh porsi", "value": "50 g" }],
+      "verified": false
+    },
+    {
+      "id": "veg",
+      "node": "food_veg",
+      "clip": "veg_lift",
+      "range": [0.52, 0.62],
+      "title": "Tumis Sayur",
+      "role": "Vitamin dan serat",
+      "text": "Bayam dan wortel membawa vitamin, mineral, dan serat.",
+      "facts": [{ "label": "Contoh porsi", "value": "75 g" }],
+      "verified": false
+    },
+    {
+      "id": "fruit",
+      "node": "food_fruit",
+      "clip": "fruit_lift",
+      "range": [0.62, 0.72],
+      "title": "Jeruk",
+      "role": "Pelengkap vitamin",
+      "text": "Buah segar menambah vitamin dan rasa segar di akhir makan.",
+      "facts": [{ "label": "Contoh porsi", "value": "1 buah" }],
+      "verified": false
+    },
+    {
+      "id": "milk",
+      "node": "food_milk",
+      "clip": "milk_lift",
+      "range": [0.72, 0.82],
+      "title": "Susu",
+      "role": "Pelengkap kalsium",
+      "text": "Susu menambah kalsium dan protein pada menu.",
+      "facts": [{ "label": "Contoh porsi", "value": "125 ml" }],
+      "verified": false
+    }
+  ],
+  "summary": {
+    "headline": "Piring gizi seimbang",
+    "points": [
+      "Nasi untuk tenaga.",
+      "Ayam dan tempe untuk protein.",
+      "Sayur dan buah untuk vitamin dan serat.",
+      "Susu sebagai pelengkap."
+    ]
+  }
+}
