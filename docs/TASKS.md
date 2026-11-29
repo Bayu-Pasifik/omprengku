@@ -52,7 +52,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Variasi props per bagian (sayur: banyak daun/sayur; buah: keranjang dan potongan buah; susu: botol/gelas)
 - [x] Elemen melayang ambient (daun, butir nasi, sparkle) dengan batas jumlah di mobile
 - [x] Ringkasan: semua bagian turun dan tersusun, panel ringkasan
-- [ ] Penutup: tutup menutup halus + CTA
+- [x] Penutup: tutup menutup halus + CTA
 - [ ] Export `ompreng.glb`, cek di bawah 4 MB
 
 ## Fase 6 — Mobile dan performa (M3)

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useRef } from 'react';
+import CTA from './components/CTA';
 import Interlude from './components/Interlude';
 import LeaderLine from './components/LeaderLine';
 import Loader from './components/Loader';
@@ -30,6 +31,7 @@ export default function App() {
           <PartPanel />
           <Interlude />
           <SummaryPlate />
+          <CTA />
           <ProgressRail />
         </main>
       </div>

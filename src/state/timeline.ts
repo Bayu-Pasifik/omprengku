@@ -14,3 +14,9 @@ export const activePartIndex = () =>
   );
 
 export const smooth = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+
+/** 0 while open, 1 once the lid has shut again; done early so the closed tray can be seen. */
+export function closingAmount() {
+  const [start, end] = content.timeline.closing;
+  return smooth(within([start, start + (end - start) * 0.75]));
+}

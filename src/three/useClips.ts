@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import type { AnimationAction, AnimationClip, Object3D } from 'three';
 import { content } from '../data/content';
 import { motion } from '../state/store';
-import { within } from '../state/timeline';
+import { closingAmount, within } from '../state/timeline';
 
 const FOCUS_SCALE = 0.08;
 
@@ -25,7 +25,8 @@ export function useClips(clips: AnimationClip[], root: Object3D) {
   }, [actions]);
 
   useFrame(() => {
-    scrub(actions.lid_open, motion.open);
+    // The same clip closes the lid again at the end of the journey.
+    scrub(actions.lid_open, motion.open * (1 - closingAmount()));
     for (const part of content.parts) {
       const local = within(part.range);
       scrub(actions[part.clip], local);
