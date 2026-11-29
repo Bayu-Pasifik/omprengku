@@ -21,7 +21,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Buat props tengah: talenan, keranjang sayur/buah, botol, gelas, sendok-garpu, serbet (`prop_mid_*`)
 - [x] Buat props depan: daun, bumbu, sendok kecil (`prop_fg_*`)
 - [x] Pasang pencahayaan terang sesuai `STYLE.md` 7 dan tone mapping ACES
-- [ ] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang, tidak ada ruang kosong besar
+- [x] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang, tidak ada ruang kosong besar
 - [ ] Cek ukuran: di bawah 70k segitiga, GLB di bawah 4 MB, uji cepat di HP
 
 ## Fase 2 — Setup proyek
@@ -94,3 +94,5 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 4: pin + timeline scrub 0.6 + Lenis, kamera fokus per bagian, panel + garis penunjuk + badge "Contoh", animasi *_lift terhubung ke scroll, rail, fakta singkat dan angka naik. Dicek di browser, tanpa error console.
 - Fase 5: enam makanan jadi, `*_lift` + `tray_idle` di Blender. `steam_loop` tidak dibuat di Blender: uap dibuat di kode (`Steam.tsx`) sesuai aturan.
 - Fase 5 selesai: ringkasan, tutup menutup + CTA, variasi props dan elemen melayang. GLB 260 KB, 34.324 segitiga. Kontak masih placeholder sehingga tombol WhatsApp nonaktif.
+- Screenshot desktop 1280x720 di scroll 0, 0.25, 0.5, 0.75, 0.87, 1: terang, tidak ada area gelap atau kosong besar, objek utama terbaca, panel sinkron dengan bagian. Tanpa error console.
+- Cek ukuran (Fase 1b): 34.324 segitiga dan GLB 260 KB lolos batas. Belum dicentang karena uji di HP asli belum dilakukan.
