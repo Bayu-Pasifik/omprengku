@@ -43,7 +43,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] `CameraRig`: fokus per bagian dari `ompreng.json`
 - [x] `PartPanel` + `LeaderLine` (stroke-dashoffset) + badge "Contoh"
 - [x] Hubungkan animasi `*_lift` ke rentang scroll tiap bagian (maju dan mundur)
-- [ ] Progress rail berwarna + lompat ke bagian
+- [x] Progress rail berwarna + lompat ke bagian
 - [ ] Jeda ringan antar bagian (angka naik / fakta singkat)
 
 ## Fase 5 — Model lengkap (M2)
