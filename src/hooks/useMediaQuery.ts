@@ -13,3 +13,6 @@ export function useMediaQuery(query: string) {
   );
   return useSyncExternalStore(subscribe, () => matches(query));
 }
+
+export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+export const prefersReducedMotion = () => matches(REDUCED_MOTION);

@@ -59,7 +59,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] `useIsMobile` + fallback: pixel ratio 1.5, bayangan mati, uap dikurangi
 - [ ] Uji scroll lock dan pin di Android dan iOS Safari
 - [x] Fallback tanpa WebGL (versi 2D berurutan)
-- [ ] Hormati `prefers-reduced-motion`
+- [x] Hormati `prefers-reduced-motion`
 - [ ] Lighthouse mobile: Performance minimal 70, Accessibility minimal 90
 - [ ] Review kecerahan dan kepadatan di HP (kecerahan layar rendah): objek utama tetap jelas, tidak ada layar kosong
 

@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '../hooks/useMediaQuery';
 
 const SECONDS = 0.6;
 
@@ -10,7 +11,7 @@ export default function FactValue({ value }: { value: string }) {
   useEffect(() => {
     const match = /^(\d+)(.*)$/.exec(value);
     const element = visual.current;
-    if (!match || !element) return;
+    if (!match || !element || prefersReducedMotion()) return;
     const counter = { amount: 0 };
     const tween = gsap.to(counter, {
       amount: Number(match[1]),

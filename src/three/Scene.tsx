@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
 import { content } from '../data/content';
 import { useIsMobile } from '../hooks/useIsMobile';
+import { REDUCED_MOTION, useMediaQuery } from '../hooks/useMediaQuery';
 import AnchorTracker from './AnchorTracker';
 import CameraRig from './CameraRig';
 import Floaters from './Floaters';
@@ -16,6 +17,7 @@ const MOBILE = { dpr: 1.5, steam: 18, ambient: 5, themed: 10 };
 
 export default function Scene() {
   const mobile = useIsMobile();
+  const still = useMediaQuery(REDUCED_MOTION);
   const profile = mobile ? MOBILE : DESKTOP;
 
   return (
@@ -40,8 +42,8 @@ export default function Scene() {
       </Suspense>
       <CameraRig />
       <AnchorTracker />
-      <Steam count={profile.steam} />
-      <Floaters ambient={profile.ambient} themed={profile.themed} />
+      {!still && <Steam count={profile.steam} />}
+      {!still && <Floaters ambient={profile.ambient} themed={profile.themed} />}
     </Canvas>
   );
 }

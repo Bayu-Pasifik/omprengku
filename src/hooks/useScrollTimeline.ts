@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLayoutEffect, type RefObject } from 'react';
 import { content } from '../data/content';
 import { setProgress } from '../state/store';
+import { prefersReducedMotion } from './useMediaQuery';
 import { scrollToPosition } from './useSmoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -25,7 +26,7 @@ export function useScrollTimeline(stage: RefObject<HTMLElement | null>) {
           start: 'top top',
           end: () => `+=${window.innerHeight * (content.timeline.screens - 1)}`,
           pin: true,
-          scrub: 0.6,
+          scrub: prefersReducedMotion() ? true : 0.6,
           invalidateOnRefresh: true,
         },
       });

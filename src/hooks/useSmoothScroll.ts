@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { useEffect } from 'react';
+import { prefersReducedMotion } from './useMediaQuery';
 import { getPhase, subscribe } from '../state/store';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -10,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 let lenis: Lenis | null = null;
 
 export function scrollToPosition(top: number) {
-  if (lenis) lenis.scrollTo(top, { duration: 1.4 });
+  if (lenis) lenis.scrollTo(top, { duration: 1.4, immediate: prefersReducedMotion() });
   else window.scrollTo({ top });
 }
 
@@ -21,7 +22,7 @@ export function useSmoothScroll() {
   useEffect(() => {
     history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
-    const instance = new Lenis();
+    const instance = new Lenis({ smoothWheel: !prefersReducedMotion() });
     lenis = instance;
     instance.on('scroll', ScrollTrigger.update);
     const tick = (time: number) => instance.raf(time * 1000);

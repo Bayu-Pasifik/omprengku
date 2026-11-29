@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect } from 'react';
 import type { AnimationAction, AnimationClip, Object3D } from 'three';
 import { content } from '../data/content';
+import { REDUCED_MOTION, useMediaQuery } from '../hooks/useMediaQuery';
 import { motion } from '../state/store';
 import { closingAmount, within } from '../state/timeline';
 
@@ -15,14 +16,18 @@ function scrub(action: AnimationAction | null | undefined, amount: number) {
 
 export function useClips(clips: AnimationClip[], root: Object3D) {
   const { actions } = useAnimations(clips, root);
+  const still = useMediaQuery(REDUCED_MOTION);
 
   useEffect(() => {
     for (const [name, action] of Object.entries(actions)) {
       if (!action) continue;
+      // The ambient sway is the one clip that moves on its own.
+      if (name === 'tray_idle' && still) continue;
       action.play();
       action.paused = name !== 'tray_idle';
     }
-  }, [actions]);
+    return () => void actions.tray_idle?.stop();
+  }, [actions, still]);
 
   useFrame(() => {
     // The same clip closes the lid again at the end of the journey.
