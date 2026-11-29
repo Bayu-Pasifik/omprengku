@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
+import { useMemo } from 'react';
 import type { Object3D } from 'three';
 import { content } from '../data/content';
 import { within } from '../state/timeline';
@@ -8,21 +8,23 @@ const GROW = 0.14;
 
 /** Props that match the active part swell slightly, so the surroundings follow the theme. */
 export function usePropThemes(root: Object3D) {
-  const rest = useRef(new Map<string, number>());
+  const props = useMemo(() => {
+    const names = new Set(content.parts.flatMap((part) => part.theme.props));
+    return [...names].flatMap((name) => {
+      const node = root.getObjectByName(name);
+      if (!node) return [];
+      // The resting scale is remembered on the node so a remount cannot compound it.
+      node.userData.restScale ??= node.scale.x;
+      const parts = content.parts.filter((part) => part.theme.props.includes(name));
+      return [{ node, parts }];
+    });
+  }, [root]);
 
   useFrame(() => {
-    const boost = new Map<string, number>();
-    for (const part of content.parts) {
-      const amount = Math.sin(Math.PI * within(part.range));
-      for (const name of part.theme.props) {
-        boost.set(name, Math.max(boost.get(name) ?? 0, amount));
-      }
-    }
-    for (const [name, amount] of boost) {
-      const node = root.getObjectByName(name);
-      if (!node) continue;
-      if (!rest.current.has(name)) rest.current.set(name, node.scale.x);
-      node.scale.setScalar(rest.current.get(name)! * (1 + amount * GROW));
+    for (const { node, parts } of props) {
+      let amount = 0;
+      for (const part of parts) amount = Math.max(amount, Math.sin(Math.PI * within(part.range)));
+      node.scale.setScalar((node.userData.restScale as number) * (1 + amount * GROW));
     }
   });
 }

@@ -1,6 +1,6 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { useRef } from 'react';
-import { Vector3 } from 'three';
+import { type Object3D, Vector3 } from 'three';
 import { content } from '../data/content';
 import { motion } from '../state/store';
 import { activePartIndex } from '../state/timeline';
@@ -9,10 +9,15 @@ import { activePartIndex } from '../state/timeline';
 export default function AnchorTracker() {
   const scene = useThree((state) => state.scene);
   const point = useRef(new Vector3());
+  const nodes = useRef(new Map<string, Object3D>());
 
   useFrame(({ camera, size }) => {
     const part = content.parts[activePartIndex()];
-    const node = part && scene.getObjectByName(part.node);
+    let node = part && nodes.current.get(part.node);
+    if (part && !node) {
+      node = scene.getObjectByName(part.node);
+      if (node) nodes.current.set(part.node, node);
+    }
     motion.anchor.visible = Boolean(node);
     if (!node) return;
     node.getWorldPosition(point.current).project(camera);

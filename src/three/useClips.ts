@@ -1,6 +1,6 @@
 import { useAnimations } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { AnimationAction, AnimationClip, Object3D } from 'three';
 import { content } from '../data/content';
 import { REDUCED_MOTION, useMediaQuery } from '../hooks/useMediaQuery';
@@ -17,6 +17,11 @@ function scrub(action: AnimationAction | null | undefined, amount: number) {
 export function useClips(clips: AnimationClip[], root: Object3D) {
   const { actions } = useAnimations(clips, root);
   const still = useMediaQuery(REDUCED_MOTION);
+  // Looked up once: searching the scene by name every frame is wasted work on phones.
+  const foods = useMemo(
+    () => content.parts.map((part) => ({ part, node: root.getObjectByName(part.node) })),
+    [root],
+  );
 
   useEffect(() => {
     for (const [name, action] of Object.entries(actions)) {
@@ -32,11 +37,11 @@ export function useClips(clips: AnimationClip[], root: Object3D) {
   useFrame(() => {
     // The same clip closes the lid again at the end of the journey.
     scrub(actions.lid_open, motion.open * (1 - closingAmount()));
-    for (const part of content.parts) {
+    for (const { part, node } of foods) {
       const local = within(part.range);
       scrub(actions[part.clip], local);
       // A slight grow marks the focused food without dimming anything around it.
-      root.getObjectByName(part.node)?.scale.setScalar(1 + Math.sin(Math.PI * local) * FOCUS_SCALE);
+      node?.scale.setScalar(1 + Math.sin(Math.PI * local) * FOCUS_SCALE);
     }
   });
 }

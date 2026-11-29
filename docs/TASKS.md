@@ -98,3 +98,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Cek ukuran (Fase 1b): 34.324 segitiga dan GLB 260 KB lolos batas. Belum dicentang karena uji di HP asli belum dilakukan.
 - Fase 6: profil mobile (dpr 1.5, tanpa bayangan, partikel dikurangi), fallback 2D tanpa WebGL, reduced motion. Diuji dengan emulasi 390x844 di Chromium desktop, bukan di HP asli.
 - Fase 6b: meta SEO, Open Graph, favicon. Semua gambar dan model dibuat sendiri (script Blender, render sendiri); font Google Fonts (OFL), dekoder Draco (Apache 2.0). Isi `site.url` setelah domain ada.
+- Lighthouse mobile (build produksi, server lokal, Chrome headless, belum dicentang): Accessibility 100. Performance 64-69 dengan throttling simulasi bawaan (target 70 belum tercapai), 79-81 dengan `--throttling-method=devtools`. Penahan utama: eksekusi JavaScript scene 3D (TBT sekitar 700 ms). Ukur ulang di hosting asli.
