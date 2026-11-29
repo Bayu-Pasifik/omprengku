@@ -1,0 +1,105 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  background: var(--bg);
+}
+
+.loader__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 240px;
+  height: 240px;
+}
+
+.loader__ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.loader__ring circle {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.loader__track {
+  stroke: var(--mint);
+}
+
+.loader__fill {
+  stroke: var(--leaf);
+  transition: stroke-dashoffset 0.3s ease-out;
+}
+
+.loader__lid {
+  width: 160px;
+  filter: drop-shadow(0 10px 14px var(--shadow));
+}
+
+.loader__rim {
+  fill: var(--steel);
+}
+
+.loader__panel {
+  fill: var(--milk);
+}
+
+.loader__inset {
+  fill: color-mix(in srgb, var(--steel) 60%, var(--milk));
+}
+
+.loader__steam {
+  position: absolute;
+  top: 24px;
+  display: flex;
+  gap: 28px;
+}
+
+.loader__steam span {
+  width: 10px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(transparent, white, transparent);
+  filter: blur(3px) drop-shadow(0 0 4px var(--steel));
+  animation: steam 2.4s ease-in-out infinite;
+}
+
+.loader__steam span:nth-child(2) {
+  animation-delay: -0.8s;
+}
+
+.loader__steam span:nth-child(3) {
+  animation-delay: -1.6s;
+}
+
+.loader__text {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.loader__percent {
+  font-size: var(--text-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes steam {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}

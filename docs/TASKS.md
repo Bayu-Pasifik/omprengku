@@ -32,7 +32,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Konfigurasi Draco loader, tampilkan `ompreng.glb`
 
 ## Fase 3 — Loader dan "Scroll to open"
-- [ ] Loader custom memakai `useProgress` (ring progress, uap, min 1,2 detik)
+- [x] Loader custom memakai `useProgress` (ring progress, uap, min 1,2 detik)
 - [ ] Transisi loader ke scene (match cut tutup)
 - [ ] State machine: loading -> ready -> opening -> exploring -> summary
 - [ ] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
