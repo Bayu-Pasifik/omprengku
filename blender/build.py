@@ -12,12 +12,17 @@ import bpy
 if "ROOT" not in globals():
     ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "blender"))
-MODULES = ["lib", "tray", "rice", "animate"]
+MODULES = ["lib", "shapes", "produce", "tray", "rice", "animate",
+           "props_room", "props_back", "props_mid", "props_front"]
 for name in MODULES:
     importlib.reload(importlib.import_module(name))
 
 import animate
 import lib
+import props_back
+import props_front
+import props_mid
+import props_room
 import rice
 import tray
 
@@ -43,6 +48,10 @@ def build():
     animate.lid_open(lid)
     animate.food_lift(food_rice, "rice_lift")
     animate.tray_idle(root)
+    props_room.build_room()
+    props_back.build_back()
+    props_mid.build_mid()
+    props_front.build_front()
     scene.frame_set(1)
 
 
@@ -51,7 +60,7 @@ def export():
     os.makedirs(os.path.dirname(path), exist_ok=True)
     bpy.context.scene.frame_set(1)
     bpy.ops.export_scene.gltf(
-        filepath=path, export_format="GLB", export_apply=True,
+        filepath=path, export_format="GLB", export_apply=False,
         export_cameras=False, export_lights=False,
         export_animations=True, export_animation_mode="NLA_TRACKS",
         export_force_sampling=True,

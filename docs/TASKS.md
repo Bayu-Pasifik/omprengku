@@ -19,7 +19,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Buat meja kayu terang + alas berpola dan dinding dapur keramik terang
 - [x] Buat props belakang: jendela, rak toples, tanaman pot, lampu gantung (`prop_bg_*`)
 - [x] Buat props tengah: talenan, keranjang sayur/buah, botol, gelas, sendok-garpu, serbet (`prop_mid_*`)
-- [ ] Buat props depan: daun, bumbu, sendok kecil (`prop_fg_*`)
+- [x] Buat props depan: daun, bumbu, sendok kecil (`prop_fg_*`)
 - [ ] Pasang pencahayaan terang sesuai `STYLE.md` 7 dan tone mapping ACES
 - [ ] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang, tidak ada ruang kosong besar
 - [ ] Cek ukuran: di bawah 70k segitiga, GLB di bawah 4 MB, uji cepat di HP
@@ -88,3 +88,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 0 (2026-11-29): menu contoh dan teks placeholder di `src/data/ompreng.json` (semua `verified: false`). Susu berada di luar 5 skat ompreng.
 - Blender MCP diuji (Blender 5.3.0): export GLB + Draco + animasi `NLA_TRACKS` berhasil. Catatan Fase 1: ubah scene dari 24 fps ke 30 fps.
 - Fase 1: tray, tutup, nasi, `lid_open`, `rice_lift` jadi. 9.832 segitiga, GLB 53 KB dengan Draco, dicek visual di Blender.
+- Fase 1b (modeling): meja, alas kotak-kotak, dinding keramik, props 3 lapisan. 27.216 segitiga, GLB 198 KB. Pencahayaan dan screenshot dikerjakan setelah web jalan (Fase 2).
