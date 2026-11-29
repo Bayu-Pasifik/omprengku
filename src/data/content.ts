@@ -28,7 +28,7 @@ export interface Part {
 }
 
 export interface Content {
-  site: Record<'title' | 'tagline' | 'contact' | 'contactMessage' | 'programUrl', string>;
+  site: Record<keyof typeof raw.site, string>;
   ui: Record<keyof typeof raw.ui, string>;
   timeline: { screens: number; summary: Range; closing: Range };
   shots: Record<'ready' | 'open' | 'summary' | 'closing', Shot>;

@@ -66,7 +66,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 ## Fase 6b — Konten
 - [ ] Verifikasi isi dan nilai gizi dengan ahli gizi / data resmi, set `verified: true`
 - [ ] Lengkapi kontak dan tautan program
-- [ ] Meta SEO, Open Graph, favicon
+- [x] Meta SEO, Open Graph, favicon
 - [ ] Pastikan foto/logo milik sendiri atau berlisensi
 
 ## Fase 7 — Deploy (M4)
