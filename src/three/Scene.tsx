@@ -1,9 +1,11 @@
 import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
 import { content } from '../data/content';
+import CameraRig from './CameraRig';
 import LidAnchor from './LidAnchor';
 import Lights from './Lights';
 import OmprengModel from './OmprengModel';
+import Steam from './Steam';
 
 const START = content.shots.ready;
 
@@ -26,6 +28,8 @@ export default function Scene() {
         <OmprengModel />
         <LidAnchor />
       </Suspense>
+      <CameraRig />
+      <Steam count={36} />
     </Canvas>
   );
 }

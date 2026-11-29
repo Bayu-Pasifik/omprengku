@@ -36,7 +36,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Transisi loader ke scene (match cut tutup)
 - [x] State machine: loading -> ready -> opening -> exploring -> summary
 - [x] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
-- [ ] Mainkan `lid_open` + semburan uap, lalu buka kunci scroll
+- [x] Mainkan `lid_open` + semburan uap, lalu buka kunci scroll
 
 ## Fase 4 — Bedah bagian
 - [ ] Satu pin utama + master timeline GSAP (scrub) + Lenis
@@ -90,3 +90,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Fase 1: tray, tutup, nasi, `lid_open`, `rice_lift` jadi. 9.832 segitiga, GLB 53 KB dengan Draco, dicek visual di Blender.
 - Fase 1b (modeling): meja, alas kotak-kotak, dinding keramik, props 3 lapisan. 27.216 segitiga, GLB 198 KB. Pencahayaan dan screenshot dikerjakan setelah web jalan (Fase 2).
 - Fase 2: Vite + React + TS, token warna, konten bertipe, GLB tampil lewat Draco lokal (`public/draco`). Build tanpa warning.
+- Fase 3: loader (progress asli, min 1,2 detik), match cut, state machine, kunci scroll + tombol "Buka", `lid_open` + semburan uap. Diuji di browser: loader, ready, buka lewat scroll.

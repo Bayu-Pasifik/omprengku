@@ -1,10 +1,13 @@
 import { useGLTF } from '@react-three/drei';
-import { useEffect } from 'react';
-import { Mesh, type Object3D } from 'three';
-import { setModelReady } from '../state/store';
+import { useFrame } from '@react-three/fiber';
+import { useEffect, useMemo } from 'react';
+import { Group, Mesh, type Object3D } from 'three';
+import { motion, setModelReady } from '../state/store';
+import { useClips } from './useClips';
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/ompreng.glb`;
 const DRACO_PATH = `${import.meta.env.BASE_URL}draco/`;
+const SWAY = 0.1;
 
 function prepare(root: Object3D) {
   root.traverse((node) => {
@@ -24,8 +27,22 @@ function dispose(root: Object3D) {
   });
 }
 
+/** Wraps the tray in a group so code can sway it without fighting the baked clips. */
+function pivotFor(scene: Object3D) {
+  const existing = scene.getObjectByName('tray_pivot');
+  if (existing) return existing;
+  const tray = scene.getObjectByName('tray_root');
+  const pivot = new Group();
+  pivot.name = 'tray_pivot';
+  if (tray) pivot.add(tray);
+  scene.add(pivot);
+  return pivot;
+}
+
 export default function OmprengModel() {
-  const { scene } = useGLTF(MODEL_URL, DRACO_PATH);
+  const { scene, animations } = useGLTF(MODEL_URL, DRACO_PATH);
+  const pivot = useMemo(() => pivotFor(scene), [scene]);
+  useClips(animations, scene);
 
   useEffect(() => {
     prepare(scene);
@@ -33,6 +50,11 @@ export default function OmprengModel() {
     // Disposing only frees GPU buffers, so a remount uploads them again safely.
     return () => dispose(scene);
   }, [scene]);
+
+  useFrame(({ clock }) => {
+    // A slow turn while waiting to be opened; it settles as the lid lifts.
+    pivot.rotation.y = Math.sin(clock.elapsedTime * 0.5) * SWAY * (1 - motion.open);
+  });
 
   return <primitive object={scene} />;
 }
