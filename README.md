@@ -50,6 +50,12 @@ Model dibangun oleh script di `blender/` (lihat [panduan](docs/BLENDER_PROMPTS.m
 
 Batas: di bawah 70.000 segitiga dan GLB di bawah 4 MB (Draco).
 
+## GitHub Pages
+
+Situs: <https://bayu-pasifik.github.io/omprengku/>
+
+Setiap push ke `main` menjalankan workflow `.github/workflows/pages.yml` yang mem-build dan menerbitkan `dist/`. Jika pindah domain, ganti `site.url` di `src/data/ompreng.json`.
+
 ## Deploy ke shared hosting
 
 1. `npm run build`
