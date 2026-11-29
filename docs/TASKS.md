@@ -13,7 +13,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Buat satu makanan dulu (`food_rice`) dan uji tampilan
 - [x] Buat animasi `lid_open` (NLA track) dan `rice_lift`
 - [x] Cek: halus, di bawah 40k segitiga, export GLB + Draco + animasi
-- [ ] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
+- [x] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
 
 ## Fase 1b — Scene dapur terang dan padat
 - [ ] Buat meja kayu terang + alas berpola dan dinding dapur keramik terang
