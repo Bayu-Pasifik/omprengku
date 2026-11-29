@@ -47,7 +47,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Jeda ringan antar bagian (angka naik / fakta singkat)
 
 ## Fase 5 — Model lengkap (M2)
-- [ ] Buat semua makanan: nasi, lauk hewani, lauk nabati, sayur, buah, susu
+- [x] Buat semua makanan: nasi, lauk hewani, lauk nabati, sayur, buah, susu
 - [ ] Animasi `*_lift` untuk tiap bagian dan `steam_loop`/`tray_idle` ambient
 - [ ] Variasi props per bagian (sayur: banyak daun/sayur; buah: keranjang dan potongan buah; susu: botol/gelas)
 - [ ] Elemen melayang ambient (daun, butir nasi, sparkle) dengan batas jumlah di mobile
