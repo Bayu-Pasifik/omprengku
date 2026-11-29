@@ -11,7 +11,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 ## Fase 1 — Prototype modeling dan animasi (M1)
 - [x] Buat `tray_body` (ompreng 5 kompartemen) dan `tray_lid` — smooth + bevel
 - [x] Buat satu makanan dulu (`food_rice`) dan uji tampilan
-- [ ] Buat animasi `lid_open` (NLA track) dan `rice_lift`
+- [x] Buat animasi `lid_open` (NLA track) dan `rice_lift`
 - [ ] Cek: halus, di bawah 40k segitiga, export GLB + Draco + animasi
 - [ ] Simpan prompt Blender MCP yang berhasil di `docs/BLENDER_PROMPTS.md`
 
