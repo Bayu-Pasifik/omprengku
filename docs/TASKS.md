@@ -56,7 +56,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Export `ompreng.glb`, cek di bawah 4 MB
 
 ## Fase 6 — Mobile dan performa (M3)
-- [ ] `useIsMobile` + fallback: pixel ratio 1.5, bayangan mati, uap dikurangi
+- [x] `useIsMobile` + fallback: pixel ratio 1.5, bayangan mati, uap dikurangi
 - [ ] Uji scroll lock dan pin di Android dan iOS Safari
 - [ ] Fallback tanpa WebGL (versi 2D berurutan)
 - [ ] Hormati `prefers-reduced-motion`
