@@ -1,0 +1,35 @@
+:root {
+  --bg: #fff4dc;
+  --sky: #cfefff;
+  --peach: #ffd9b8;
+  --mint: #cdefd8;
+  --ink: #2b2a33;
+  --steel: #b9c2ca;
+  --leaf: #4c9f5e;
+  --tomato: #e4572e;
+  --sun: #f6b93b;
+  --berry: #b5446e;
+  --milk: #eaf2f8;
+  /* Darker leaf so cream button text reaches the 4.5:1 contrast the style guide requires. */
+  --leaf-strong: #2f7341;
+  --shadow: rgb(150 100 80 / 0.22);
+
+  --font-title: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.75rem;
+  --text-xl: 2.75rem;
+  --text-hero: 4.5rem;
+
+  --radius: 18px;
+  --pad: 20px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --pad: 56px;
+  }
+}

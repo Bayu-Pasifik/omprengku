@@ -27,7 +27,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 ## Fase 2 — Setup proyek
 - [x] Inisialisasi Vite + React + TypeScript
 - [x] Pasang three, @react-three/fiber, drei, gsap, lenis
-- [ ] Buat `tokens.css` dari `STYLE.md`
+- [x] Buat `tokens.css` dari `STYLE.md`
 - [ ] Buat `ompreng.json` + tipe TypeScript sesuai PRD
 - [ ] Konfigurasi Draco loader, tampilkan `ompreng.glb`
 
