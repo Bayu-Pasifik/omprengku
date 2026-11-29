@@ -20,7 +20,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Buat props belakang: jendela, rak toples, tanaman pot, lampu gantung (`prop_bg_*`)
 - [x] Buat props tengah: talenan, keranjang sayur/buah, botol, gelas, sendok-garpu, serbet (`prop_mid_*`)
 - [x] Buat props depan: daun, bumbu, sendok kecil (`prop_fg_*`)
-- [ ] Pasang pencahayaan terang sesuai `STYLE.md` 7 dan tone mapping ACES
+- [x] Pasang pencahayaan terang sesuai `STYLE.md` 7 dan tone mapping ACES
 - [ ] Screenshot scroll 0, 0.25, 0.5, 0.75, 1: pastikan terang, tidak ada ruang kosong besar
 - [ ] Cek ukuran: di bawah 70k segitiga, GLB di bawah 4 MB, uji cepat di HP
 
