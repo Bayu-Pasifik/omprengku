@@ -74,7 +74,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] `.htaccess` (gzip/brotli, cache, MIME `.glb`)
 - [ ] `npm run build`, upload isi `dist/` ke shared hosting
 - [ ] Uji di domain asli (desktop + HP)
-- [ ] README singkat: cara ganti menu, teks, dan model
+- [x] README singkat: cara ganti menu, teks, dan model
 
 ## Backlog (opsional)
 - [ ] Pilihan menu harian (beberapa set model makanan)
