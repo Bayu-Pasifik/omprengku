@@ -2,7 +2,11 @@ import { useAnimations } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useEffect } from 'react';
 import type { AnimationAction, AnimationClip, Object3D } from 'three';
+import { content } from '../data/content';
 import { motion } from '../state/store';
+import { within } from '../state/timeline';
+
+const FOCUS_SCALE = 0.08;
 
 /** Sets a paused action to a 0..1 position, staying just short of the end so it never wraps. */
 function scrub(action: AnimationAction | null | undefined, amount: number) {
@@ -22,5 +26,11 @@ export function useClips(clips: AnimationClip[], root: Object3D) {
 
   useFrame(() => {
     scrub(actions.lid_open, motion.open);
+    for (const part of content.parts) {
+      const local = within(part.range);
+      scrub(actions[part.clip], local);
+      // A slight grow marks the focused food without dimming anything around it.
+      root.getObjectByName(part.node)?.scale.setScalar(1 + Math.sin(Math.PI * local) * FOCUS_SCALE);
+    }
   });
 }

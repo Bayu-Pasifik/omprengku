@@ -1,0 +1,126 @@
+.accent--sun {
+  --accent: var(--sun);
+}
+
+.accent--tomato {
+  --accent: var(--tomato);
+}
+
+.accent--leaf {
+  --accent: var(--leaf);
+}
+
+.accent--berry {
+  --accent: var(--berry);
+}
+
+.accent--steel {
+  --accent: var(--steel);
+}
+
+.panel {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: min(360px, 32vw);
+  padding: 24px;
+  border-top: 8px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--milk) 92%, transparent);
+  box-shadow: 0 14px 36px var(--shadow);
+  translate: 0 -50%;
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pastel blob behind the card so the interface never reads as a flat overlay. */
+.panel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -34px 40% 55% -34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 45%, var(--bg));
+}
+
+.panel--left {
+  left: var(--pad);
+}
+
+.panel--right {
+  right: var(--pad);
+}
+
+.panel__role {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 35%, var(--bg));
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.panel__title {
+  margin-block: 8px;
+  font-size: var(--text-xl);
+}
+
+.panel__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.panel__facts dt {
+  font-size: var(--text-xs);
+}
+
+.panel__facts dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--sun);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .panel {
+    top: auto;
+    right: var(--pad);
+    bottom: var(--pad);
+    left: var(--pad);
+    width: auto;
+    padding: 14px 18px;
+    translate: none;
+  }
+
+  .panel::before {
+    display: none;
+  }
+
+  .panel__title {
+    margin-block: 4px;
+    font-size: var(--text-lg);
+  }
+
+  .panel__text {
+    font-size: var(--text-xs);
+  }
+
+  .panel__facts {
+    margin-top: 8px;
+  }
+
+  .panel__facts dd {
+    font-size: var(--text-md);
+  }
+}

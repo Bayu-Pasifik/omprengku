@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
 import { content } from '../data/content';
+import AnchorTracker from './AnchorTracker';
 import CameraRig from './CameraRig';
 import LidAnchor from './LidAnchor';
 import Lights from './Lights';
@@ -29,6 +30,7 @@ export default function Scene() {
         <LidAnchor />
       </Suspense>
       <CameraRig />
+      <AnchorTracker />
       <Steam count={36} />
     </Canvas>
   );

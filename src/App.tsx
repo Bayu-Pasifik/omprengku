@@ -1,6 +1,8 @@
 import { lazy, Suspense, useRef } from 'react';
 import Loader from './components/Loader';
+import LeaderLine from './components/LeaderLine';
 import OpenTitle from './components/OpenTitle';
+import PartPanel from './components/PartPanel';
 import ScrollHint from './components/ScrollHint';
 import { useScrollTimeline } from './hooks/useScrollTimeline';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
@@ -21,6 +23,8 @@ export default function App() {
           </Suspense>
           <ScrollHint />
           <OpenTitle />
+          <LeaderLine />
+          <PartPanel />
         </main>
       </div>
       <Loader />

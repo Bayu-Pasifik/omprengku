@@ -1,0 +1,25 @@
+.leader {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.leader path {
+  fill: none;
+  /* Darkened so light accents such as sun and steel stay visible over the table. */
+  stroke: color-mix(in srgb, var(--accent) 65%, var(--ink));
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.leader circle {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
