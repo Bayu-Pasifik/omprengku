@@ -29,7 +29,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Pasang three, @react-three/fiber, drei, gsap, lenis
 - [x] Buat `tokens.css` dari `STYLE.md`
 - [x] Buat `ompreng.json` + tipe TypeScript sesuai PRD
-- [ ] Konfigurasi Draco loader, tampilkan `ompreng.glb`
+- [x] Konfigurasi Draco loader, tampilkan `ompreng.glb`
 
 ## Fase 3 — Loader dan "Scroll to open"
 - [ ] Loader custom memakai `useProgress` (ring progress, uap, min 1,2 detik)
@@ -89,3 +89,4 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - Blender MCP diuji (Blender 5.3.0): export GLB + Draco + animasi `NLA_TRACKS` berhasil. Catatan Fase 1: ubah scene dari 24 fps ke 30 fps.
 - Fase 1: tray, tutup, nasi, `lid_open`, `rice_lift` jadi. 9.832 segitiga, GLB 53 KB dengan Draco, dicek visual di Blender.
 - Fase 1b (modeling): meja, alas kotak-kotak, dinding keramik, props 3 lapisan. 27.216 segitiga, GLB 198 KB. Pencahayaan dan screenshot dikerjakan setelah web jalan (Fase 2).
+- Fase 2: Vite + React + TS, token warna, konten bertipe, GLB tampil lewat Draco lokal (`public/draco`). Build tanpa warning.

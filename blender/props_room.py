@@ -16,8 +16,8 @@ def table():
 
     def boards(bm):
         for i in range(8):
-            y = -4.2 + i * 1.2 + 0.0
-            lib.box(bm, i % 3, (0, y, TABLE_Z - 0.17), (17, 1.17, 0.3), bevel=0.04, segments=1)
+            y = -3.8 + i * 1.2
+            lib.box(bm, i % 3, (0, y, TABLE_Z - 0.17), (21, 1.17, 0.3), bevel=0.04, segments=1)
 
     return shapes.piece("prop_mid_table", mats, boards)
 

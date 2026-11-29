@@ -1,5 +1,13 @@
-import content from './data/ompreng.json';
+import { lazy, Suspense } from 'react';
+
+const Scene = lazy(() => import('./three/Scene'));
 
 export default function App() {
-  return <h1>{content.site.title}</h1>;
+  return (
+    <main className="stage">
+      <Suspense fallback={null}>
+        <Scene />
+      </Suspense>
+    </main>
+  );
 }
