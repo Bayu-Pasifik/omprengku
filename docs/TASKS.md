@@ -35,7 +35,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 - [x] Loader custom memakai `useProgress` (ring progress, uap, min 1,2 detik)
 - [x] Transisi loader ke scene (match cut tutup)
 - [x] State machine: loading -> ready -> opening -> exploring -> summary
-- [ ] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
+- [x] Kunci scroll di `ready`, teks "Scroll untuk membuka" + tombol "Buka"
 - [ ] Mainkan `lid_open` + semburan uap, lalu buka kunci scroll
 
 ## Fase 4 — Bedah bagian

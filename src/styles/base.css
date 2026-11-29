@@ -42,3 +42,42 @@ h3 {
   height: 100svh;
   overflow: hidden;
 }
+
+html.is-locked {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--leaf-strong);
+  color: var(--bg);
+  font: 600 var(--text-sm) var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--soft {
+  background: var(--milk);
+  color: var(--ink);
+}
+
+.button:disabled {
+  background: var(--steel);
+  color: var(--ink);
+  cursor: default;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
