@@ -4,6 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { Group, Mesh, type Object3D } from 'three';
 import { motion, setModelReady } from '../state/store';
 import { useClips } from './useClips';
+import { usePropThemes } from './usePropThemes';
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/ompreng.glb`;
 const DRACO_PATH = `${import.meta.env.BASE_URL}draco/`;
@@ -43,6 +44,7 @@ export default function OmprengModel() {
   const { scene, animations } = useGLTF(MODEL_URL, DRACO_PATH);
   const pivot = useMemo(() => pivotFor(scene), [scene]);
   useClips(animations, scene);
+  usePropThemes(scene);
 
   useEffect(() => {
     prepare(scene);

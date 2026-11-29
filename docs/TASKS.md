@@ -49,7 +49,7 @@ Kerjakan berurutan. Centang `[x]` setelah selesai dan diuji. Jangan lompat fase.
 ## Fase 5 — Model lengkap (M2)
 - [x] Buat semua makanan: nasi, lauk hewani, lauk nabati, sayur, buah, susu
 - [x] Animasi `*_lift` untuk tiap bagian dan `steam_loop`/`tray_idle` ambient
-- [ ] Variasi props per bagian (sayur: banyak daun/sayur; buah: keranjang dan potongan buah; susu: botol/gelas)
+- [x] Variasi props per bagian (sayur: banyak daun/sayur; buah: keranjang dan potongan buah; susu: botol/gelas)
 - [ ] Elemen melayang ambient (daun, butir nasi, sparkle) dengan batas jumlah di mobile
 - [ ] Ringkasan: semua bagian turun dan tersusun, panel ringkasan
 - [ ] Penutup: tutup menutup halus + CTA

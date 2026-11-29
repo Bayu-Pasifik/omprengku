@@ -51,6 +51,7 @@
       "facts": [{ "label": "Contoh porsi", "value": "150 g" }],
       "interlude": "Beras berasal dari padi yang dikupas kulitnya.",
       "color": "sun",
+      "theme": { "floater": "grain", "props": ["prop_mid_pot", "prop_fg_spoon"] },
       "camera": { "focus": [-0.82, 0.55, 0.64], "distance": 5.2, "side": "left" },
       "verified": false
     },
@@ -65,6 +66,7 @@
       "facts": [{ "label": "Contoh porsi", "value": "60 g" }],
       "interlude": "Pastikan ayam matang sampai ke bagian dalam.",
       "color": "tomato",
+      "theme": { "floater": "spice", "props": ["prop_fg_spices_01", "prop_fg_spices_02"] },
       "camera": { "focus": [-1.37, 0.65, -0.72], "distance": 4.8, "side": "right" },
       "verified": false
     },
@@ -79,6 +81,7 @@
       "facts": [{ "label": "Contoh porsi", "value": "50 g" }],
       "interlude": "Tempe dibuat dari kedelai yang difermentasi.",
       "color": "tomato",
+      "theme": { "floater": "bean", "props": ["prop_mid_cutting_board", "prop_mid_bowl_eggs"] },
       "camera": { "focus": [0, 0.65, -0.72], "distance": 4.8, "side": "left" },
       "verified": false
     },
@@ -93,6 +96,7 @@
       "facts": [{ "label": "Contoh porsi", "value": "75 g" }],
       "interlude": "Warna oranye wortel berasal dari beta-karoten.",
       "color": "leaf",
+      "theme": { "floater": "leaf", "props": ["prop_mid_basket_veg", "prop_mid_cutting_board"] },
       "camera": { "focus": [1.24, 0.55, 0.64], "distance": 5, "side": "right" },
       "verified": false
     },
@@ -107,6 +111,7 @@
       "facts": [{ "label": "Contoh porsi", "value": "1 buah" }],
       "interlude": "Daging jeruk tersusun dari beberapa juring.",
       "color": "berry",
+      "theme": { "floater": "orange", "props": ["prop_mid_basket_fruit"] },
       "camera": { "focus": [1.37, 0.7, -0.72], "distance": 4.8, "side": "left" },
       "verified": false
     },
@@ -121,6 +126,7 @@
       "facts": [{ "label": "Contoh porsi", "value": "125 ml" }],
       "interlude": "Kocok dulu kotak susu sebelum dibuka.",
       "color": "steel",
+      "theme": { "floater": "drop", "props": ["prop_mid_bottle", "prop_mid_glass"] },
       "camera": { "focus": [2.95, 1, -0.2], "distance": 5.6, "side": "right" },
       "verified": false
     }

@@ -4,6 +4,8 @@ export type Vec3 = [number, number, number];
 export type Range = [number, number];
 export type PartColor = 'sun' | 'tomato' | 'leaf' | 'berry' | 'steel';
 
+export type Floater = 'grain' | 'spice' | 'bean' | 'leaf' | 'orange' | 'drop' | 'sparkle';
+
 export interface Shot {
   position: Vec3;
   target: Vec3;
@@ -20,6 +22,7 @@ export interface Part {
   facts: { label: string; value: string }[];
   interlude: string;
   color: PartColor;
+  theme: { floater: Floater; props: string[] };
   camera: { focus: Vec3; distance: number; side: 'left' | 'right' };
   verified: boolean;
 }

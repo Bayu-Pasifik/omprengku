@@ -55,7 +55,7 @@ def basket(name, centre, seed, kinds):
 
 def drinks():
     mats = [lib.material("oil", "F4C430", 0.15), lib.material("cap", "4C9F5E", 0.5),
-            lib.material("label", "FFF8E8", 0.8), lib.material("juice", "FFB534", 0.2),
+            lib.material("label", "FFF8E8", 0.8), lib.material("glass_milk", "FFFFFF", 0.2),
             lib.material("rim", "EAF6FB", 0.1), lib.material("straw", "E4572E", 0.5)]
 
     def bottle(bm):
